@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yacht Centrum | Šamorín</title>
+    <meta name="description" content="Yacht Centrum — kemp a marina na břehu Dunaje v Šamoríně. Celoroční zázemí, wellness, sport a relaxace v přírodě. Rezervujte si pobyt.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent-primary: #2B7A78;
+            --accent-glow: #3AAFA9;
+            --accent-secondary: #6B8F3C;
+            --accent-light: rgba(43, 122, 120, 0.10);
+            --bg-primary: #F7FBFA;
+            --bg-card: #FFFFFF;
+            --bg-surface: #EEF5F3;
+            --bg-hero: linear-gradient(135deg, #F7FBFA 0%, #E0F0ED 50%, #D4EBE6 100%);
+            --text-primary: #1A2E35;
+            --text-secondary: #4A6670;
+            --text-muted: #7A9AA3;
+            --border-light: rgba(43, 122, 120, 0.12);
+            --shadow-sm: 0 2px 8px rgba(26, 46, 53, 0.06);
+            --shadow-md: 0 8px 30px rgba(26, 46, 53, 0.08);
+            --shadow-lg: 0 15px 50px rgba(26, 46, 53, 0.12);
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Source Sans 3', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* ===== NAVIGATION ===== */
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            padding: 1.25rem 2rem; transition: all 0.4s ease;
+        }
+        nav.scrolled {
+            background: rgba(247, 251, 250, 0.95);
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            padding: 0.75rem 2rem; box-shadow: var(--shadow-sm);
+        }
+        .nav-container {
+            max-width: 1200px; margin: 0 auto;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .nav-logo {
+            text-decoration: none; display: flex; align-items: center; gap: 0.6rem;
+        }
+        .nav-logo svg { width: 28px; height: 28px; }
+        .nav-logo span {
+            font-family: 'Playfair Display', serif; font-size: 1.3rem;
+            font-weight: 700; color: var(--text-primary); letter-spacing: 0.5px;
+        }
+        .nav-links { display: flex; list-style: none; gap: 2.5rem; }
+        .nav-links a {
+            text-decoration: none; color: var(--text-secondary); font-size: 0.8rem;
+            font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; transition: color 0.3s;
+        }
+        .nav-links a:hover { color: var(--accent-primary); }
+        .hamburger {
+            display: none; flex-direction: column; gap: 5px;
+            background: none; border: none; cursor: pointer; padding: 4px;
+        }
+        .hamburger span {
+            width: 24px; height: 2px; background: var(--text-primary);
+            border-radius: 2px; transition: all 0.3s;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh; display: flex; align-items: center; justify-content: center;
+            position: relative; text-align: center; overflow: hidden; background: var(--bg-hero);
+        }
+        .hero-bg { position: absolute; inset: 0; overflow: hidden; }
+        .hero-particle {
+            position: absolute; border-radius: 50%; opacity: 0;
+            animation: floatBubble linear infinite;
+        }
+        @keyframes floatBubble {
+            0% { opacity: 0; transform: translateY(100vh) scale(0); }
+            10% { opacity: 0.5; }
+            90% { opacity: 0.5; }
+            100% { opacity: 0; transform: translateY(-20vh) scale(1); }
+        }
+        .hero-wave {
+            position: absolute; bottom: 0; left: 0; width: 100%; z-index: 1;
+        }
+        .hero-content { position: relative; z-index: 2; padding: 0 2rem; }
+        .hero-subtitle {
+            font-size: 0.75rem; font-weight: 600; letter-spacing: 4px;
+            text-transform: uppercase; color: var(--accent-primary); margin-bottom: 1.5rem;
+        }
+        .hero-title {
+            font-family: 'Playfair Display', serif; font-size: clamp(3rem, 8vw, 5.5rem);
+            font-weight: 700; color: var(--text-primary); line-height: 1.1; margin-bottom: 1rem;
+        }
+        .hero-title em { font-style: italic; color: var(--accent-glow); }
+        .hero-tagline {
+            font-size: 1.15rem; color: var(--text-secondary); max-width: 550px;
+            margin: 0 auto 2.5rem; font-weight: 300; line-height: 1.8;
+        }
+        .hero-cta { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+        .scroll-indicator {
+            position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+            z-index: 2; animation: bounceDown 2s ease-in-out infinite;
+        }
+        .scroll-indicator svg { width: 24px; height: 24px; stroke: var(--text-muted); }
+        @keyframes bounceDown {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-block; padding: 1rem 2.2rem; text-decoration: none;
+            font-size: 0.8rem; font-weight: 600; letter-spacing: 2px;
+            text-transform: uppercase; transition: all 0.3s; border-radius: 3px;
+        }
+        .btn-primary { background: var(--accent-primary); color: #FFFFFF; }
+        .btn-primary:hover {
+            background: var(--accent-glow); transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(43, 122, 120, 0.3);
+        }
+        .btn-secondary { border: 1.5px solid var(--accent-primary); color: var(--accent-primary); background: transparent; }
+        .btn-secondary:hover { background: var(--accent-primary); color: #FFFFFF; transform: translateY(-2px); }
+
+        /* ===== SECTIONS ===== */
+        section { padding: 6rem 2rem; }
+        .section-container { max-width: 1100px; margin: 0 auto; }
+        .section-header { text-align: center; margin-bottom: 4rem; }
+        .section-label {
+            font-size: 0.75rem; font-weight: 600; letter-spacing: 3px;
+            text-transform: uppercase; color: var(--accent-primary); margin-bottom: 0.75rem;
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif; font-size: 2.5rem;
+            font-weight: 700; color: var(--text-primary);
+        }
+        .section-divider { width: 60px; height: 2px; background: var(--accent-primary); margin: 1.5rem auto 0; }
+
+        /* ===== ABOUT ===== */
+        #about { background: var(--bg-card); }
+        .about-text { max-width: 750px; margin: 0 auto 3rem; text-align: center; }
+        .about-text p {
+            color: var(--text-secondary); margin-bottom: 1.2rem; font-size: 1.05rem; line-height: 1.8;
+        }
+        .about-features {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem;
+        }
+        .feature {
+            padding: 1.8rem; background: var(--bg-surface); border-radius: 6px;
+            border: 1px solid var(--border-light); transition: all 0.3s; text-align: center;
+        }
+        .feature:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+        .feature-icon { font-size: 1.8rem; margin-bottom: 0.8rem; }
+        .feature h3 {
+            font-family: 'Playfair Display', serif; font-size: 1rem;
+            font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;
+        }
+        .feature p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; }
+
+        /* ===== SERVICES ===== */
+        #services { background: var(--bg-surface); }
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2rem; }
+        .menu-category {
+            padding: 2.5rem; background: var(--bg-card); border: 1px solid var(--border-light);
+            border-radius: 6px; transition: all 0.3s;
+        }
+        .menu-category:hover {
+            border-color: rgba(43, 122, 120, 0.3); transform: translateY(-4px); box-shadow: var(--shadow-lg);
+        }
+        .menu-category-icon { font-size: 2rem; margin-bottom: 1rem; }
+        .menu-category h3 {
+            font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700;
+            color: var(--text-primary); margin-bottom: 1.5rem; padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-light);
+        }
+        .menu-item {
+            display: flex; justify-content: space-between; align-items: baseline;
+            padding: 0.5rem 0; border-bottom: 1px dotted rgba(43, 122, 120, 0.1);
+        }
+        .menu-item:last-child { border-bottom: none; }
+        .menu-item-name { font-size: 0.95rem; color: var(--text-secondary); }
+
+        /* ===== GALLERY ===== */
+        #gallery { background: var(--bg-card); }
+        .gallery-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1rem;
+        }
+        .gallery-item {
+            position: relative; overflow: hidden; border-radius: 6px;
+            cursor: pointer; aspect-ratio: 4/3;
+            border: 1px solid var(--border-light);
+        }
+        .gallery-item img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+        .gallery-item:hover img { transform: scale(1.05); }
+        .gallery-item:hover::after {
+            content: ''; position: absolute; inset: 0;
+            background: rgba(43, 122, 120, 0.15);
+        }
+
+        /* Lightbox */
+        .lightbox {
+            display: none; position: fixed; inset: 0; z-index: 2000;
+            background: rgba(26, 46, 53, 0.92); backdrop-filter: blur(8px);
+            align-items: center; justify-content: center;
+        }
+        .lightbox.active { display: flex; }
+        .lightbox-img {
+            max-width: 90vw; max-height: 85vh; object-fit: contain;
+            border-radius: 4px; box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+        }
+        .lightbox-close {
+            position: absolute; top: 1.5rem; right: 1.5rem;
+            background: none; border: none; cursor: pointer;
+            color: #FFFFFF; font-size: 2rem; line-height: 1;
+            width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; transition: background 0.3s;
+        }
+        .lightbox-close:hover { background: rgba(255,255,255,0.15); }
+        .lightbox-nav {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            background: rgba(255,255,255,0.1); border: none; cursor: pointer;
+            color: #FFFFFF; font-size: 1.8rem; width: 48px; height: 48px;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            transition: background 0.3s;
+        }
+        .lightbox-nav:hover { background: rgba(255,255,255,0.25); }
+        .lightbox-prev { left: 1.5rem; }
+        .lightbox-next { right: 1.5rem; }
+
+        /* ===== REVIEWS ===== */
+        #reviews { background: var(--bg-surface); }
+        .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
+        .review-card {
+            padding: 2rem; background: var(--bg-card); border: 1px solid var(--border-light);
+            border-radius: 6px; transition: all 0.3s;
+        }
+        .review-card:hover { border-color: rgba(43, 122, 120, 0.25); transform: translateY(-3px); box-shadow: var(--shadow-md); }
+        .review-header { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1rem; }
+        .review-avatar {
+            width: 42px; height: 42px; border-radius: 50%; background: var(--accent-primary);
+            color: #FFFFFF; display: flex; align-items: center; justify-content: center;
+            font-weight: 600; font-size: 1rem;
+        }
+        .review-author { display: flex; flex-direction: column; }
+        .review-name { font-weight: 600; font-size: 0.95rem; color: var(--text-primary); }
+        .review-source { font-size: 0.75rem; color: var(--text-muted); }
+        .review-stars { color: var(--accent-secondary); font-size: 0.9rem; letter-spacing: 2px; margin-bottom: 0.8rem; }
+        .review-text { font-size: 0.95rem; color: var(--text-secondary); line-height: 1.7; font-style: italic; }
+        .reviews-note {
+            text-align: center; margin-top: 2rem; font-size: 0.8rem; color: var(--text-muted); font-style: italic;
+        }
+
+        /* ===== RULES ===== */
+        #rules { background: var(--bg-card); }
+        .rules-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;
+            max-width: 900px; margin: 0 auto;
+        }
+        .rule-card {
+            padding: 1.8rem; background: var(--bg-surface); border-radius: 6px;
+            border: 1px solid var(--border-light); text-align: center; transition: all 0.3s;
+        }
+        .rule-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+        .rule-icon { font-size: 1.8rem; margin-bottom: 0.8rem; }
+        .rule-card h3 {
+            font-family: 'Playfair Display', serif; font-size: 1rem;
+            font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;
+        }
+        .rule-card p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; }
+
+        /* ===== HOURS ===== */
+        #hours { background: var(--bg-surface); }
+        .hours-note {
+            text-align: center; margin-bottom: 2rem; font-size: 1rem;
+            color: var(--accent-primary); font-weight: 500;
+        }
+        .hours-wrapper {
+            max-width: 500px; margin: 0 auto; background: var(--bg-card);
+            border-radius: 6px; border: 1px solid var(--border-light); overflow: hidden;
+        }
+        .hours-row {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1rem 2rem; border-bottom: 1px solid rgba(43, 122, 120, 0.06); transition: all 0.3s;
+        }
+        .hours-row:last-child { border-bottom: none; }
+        .hours-row.today { background: var(--accent-light); border-left: 3px solid var(--accent-primary); }
+        .hours-day { font-weight: 500; color: var(--text-primary); font-size: 0.95rem; }
+        .hours-time { color: var(--text-secondary); font-size: 0.95rem; }
+        .hours-row.today .hours-day { font-weight: 700; color: var(--accent-primary); }
+        .hours-row.today .hours-time { color: var(--accent-primary); font-weight: 600; }
+        .hours-footnote {
+            text-align: center; margin-top: 1.5rem; font-size: 0.85rem;
+            color: var(--text-muted); font-style: italic; max-width: 500px; margin-left: auto; margin-right: auto;
+        }
+
+        /* ===== LOCATION ===== */
+        #location { background: var(--bg-card); }
+        .location-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+        .map-container { border-radius: 6px; overflow: hidden; border: 1px solid var(--border-light); box-shadow: var(--shadow-sm); }
+        .map-container iframe { width: 100%; height: 380px; border: 0; display: block; }
+        .contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
+        .contact-item { display: flex; align-items: flex-start; gap: 1rem; }
+        .contact-icon {
+            width: 44px; height: 44px; border-radius: 50%; background: var(--bg-surface);
+            border: 1px solid var(--border-light); display: flex; align-items: center;
+            justify-content: center; flex-shrink: 0;
+        }
+        .contact-icon svg { width: 18px; height: 18px; stroke: var(--accent-primary); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .contact-details h3 { font-size: 0.75rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.3rem; }
+        .contact-details p, .contact-details a { font-size: 1rem; color: var(--text-primary); text-decoration: none; transition: color 0.3s; }
+        .contact-details a:hover { color: var(--accent-primary); }
+
+        /* ===== CTA ===== */
+        #cta { background: var(--bg-surface); text-align: center; }
+        .cta-content { max-width: 600px; margin: 0 auto; }
+        .cta-content .section-title { margin-bottom: 1rem; }
+        .cta-content p { color: var(--text-secondary); font-size: 1.05rem; margin-bottom: 2.5rem; line-height: 1.8; }
+        .cta-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 1.5rem; }
+        .cta-note { font-size: 0.85rem; color: var(--text-muted); font-style: italic; }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--text-primary); color: rgba(255, 255, 255, 0.5);
+            text-align: center; padding: 2rem; font-size: 0.8rem; letter-spacing: 0.5px;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .nav-links.active {
+                display: flex; flex-direction: column; position: absolute;
+                top: 100%; left: 0; right: 0; background: rgba(247, 251, 250, 0.98);
+                backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+                padding: 2rem; gap: 1.5rem; text-align: center; box-shadow: var(--shadow-md);
+            }
+            .hamburger { display: flex; }
+            .hero-title { font-size: clamp(2.2rem, 10vw, 3.5rem); }
+            section { padding: 4rem 1.5rem; }
+            .section-title { font-size: 2rem; }
+            .about-features { grid-template-columns: 1fr 1fr; gap: 1rem; }
+            .menu-grid { grid-template-columns: 1fr; }
+            .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 0.5rem; }
+            .reviews-grid { grid-template-columns: 1fr; }
+            .rules-grid { grid-template-columns: 1fr 1fr; }
+            .location-grid { grid-template-columns: 1fr; }
+            .map-container iframe { height: 280px; }
+            .hours-row { padding: 0.8rem 1.5rem; }
+            .hero-cta { flex-direction: column; align-items: center; }
+            .cta-buttons { flex-direction: column; align-items: center; }
+            .lightbox-prev { left: 0.5rem; }
+            .lightbox-next { right: 0.5rem; }
+        }
+        @media (max-width: 480px) {
+            .about-features { grid-template-columns: 1fr; }
+            .rules-grid { grid-template-columns: 1fr; }
+            .feature { padding: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <svg viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="13" stroke="#2B7A78" stroke-width="1.5"/><line x1="14" y1="4" x2="14" y2="22" stroke="#2B7A78" stroke-width="1.5" stroke-linecap="round"/><path d="M8 18c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke="#2B7A78" stroke-width="1.5" stroke-linecap="round" fill="none"/><line x1="10" y1="10" x2="18" y2="10" stroke="#2B7A78" stroke-width="1.5" stroke-linecap="round"/><circle cx="14" cy="5" r="1.5" fill="#2B7A78"/></svg>
+                <span>Yacht Centrum</span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">O nás</a></li>
+                <li><a href="#services">Vybavení</a></li>
+                <li><a href="#gallery">Galerie</a></li>
+                <li><a href="#reviews">Recenze</a></li>
+                <li><a href="#hours">Otevírací doba</a></li>
+                <li><a href="#location">Kontakt</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-bg" id="heroBg"></div>
+        <svg class="hero-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" style="height:60px"><path d="M0,80 C360,20 720,100 1080,40 C1260,10 1380,50 1440,30 L1440,120 L0,120 Z" fill="var(--bg-card)" opacity="0.6"/><path d="M0,90 C300,40 600,110 900,50 C1100,20 1300,70 1440,50 L1440,120 L0,120 Z" fill="var(--bg-card)" opacity="0.4"/></svg>
+        <div class="hero-content">
+            <p class="hero-subtitle">Kemp & Marina na Dunaji · Šamorín</p>
+            <h1 class="hero-title">Yacht <em>Centrum</em></h1>
+            <p class="hero-tagline">Váš přístav klidu na břehu Dunaje. Kemp, wellness a sportovní vyžití po celý rok.</p>
+            <div class="hero-cta">
+                <a href="tel:+421910666649" class="btn btn-primary">Zavolejte nám</a>
+                <a href="#gallery" class="btn btn-secondary">Prohlédnout galerii</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <p class="section-label">O nás</p>
+                <h2 class="section-title">Vítejte v Yacht Centru</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="about-text fade-in">
+                <p>Yacht Centrum je kemp a marina na břehu Dunaje v malebném Šamoríně na Slovensku. Nacházíme se na polo-ostrově na hrádzi, obklopeni přírodou a říční krajinou — ideální místo pro odpočinek od městského ruchu.</p>
+                <p>Nabízíme celoroční zázemí pro rodiny, sportovce i milovníky přírody. Ať už hledáte aktivní dovolenou plnou sportu, relaxaci ve wellness centru, nebo prostě klidné místo u vody, u nás si každý najde to své.</p>
+                <p>Přijeďte si odpočinout na Dunaj — těšíme se na vás!</p>
+            </div>
+            <div class="about-features fade-in">
+                <div class="feature">
+                    <div class="feature-icon">⚓</div>
+                    <h3>Na břehu Dunaje</h3>
+                    <p>Jedinečná poloha přímo u řeky s přístupem k vodě</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🧖</div>
+                    <h3>Wellness & Relaxace</h3>
+                    <p>Sauna, vířivka, parní lázně a fitness centrum</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">⚽</div>
+                    <h3>Sport & Aktivity</h3>
+                    <p>Fotbal, volejbal, stolní tenis, plavání a další</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">👨‍👩‍👧‍👦</div>
+                    <h3>Pro celou rodinu</h3>
+                    <p>Dětské bazénky, hřiště a bezpečné prostředí</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <p class="section-label">Co nabízíme</p>
+                <h2 class="section-title">Vybavení & Služby</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="menu-grid">
+                <div class="menu-category fade-in">
+                    <div class="menu-category-icon">🏕️</div>
+                    <h3>Zázemí kempu</h3>
+                    <div class="menu-item"><span class="menu-item-name">Recepce</span></div>
+                    <div class="menu-item"><span class="menu-item-name">Sprchy</span></div>
+                    <div class="menu-item"><span class="menu-item-name">Parkování</span></div>
+                    <div class="menu-item"><span class="menu-item-name">Prádelna</span></div>
+                    <div class="menu-item"><span class="menu-item-name">Úschovna kol</span></div>
+                    <div class="menu-item"><span class="menu-item-name">WiFi</span></div>
+                    <div class="menu-item"><span class="menu-item-name">Bezbariérový přístup</span></div>
+                </div>
+                <div class="menu-category fade-in">
+                    <div class="menu-category-icon">💆</div>
+                    <h3>Wellness & Fitness</h3>
+                    <div class="menu-item"><span class="menu-item-name">Sauna</span></div>
+                    <div class="menu-item"><span class="menu-item-name">Vířivka</span></div>
+                    <div class="menu-item"><span class="menu-item-name">Parní lázně</span></div>
+                    <div class="menu-item"><span class="menu-item-name">Posilovna</span></div>
+                    <div class="menu-item"><span class="menu-item-name">Fitness centrum</span></div>
+                    <div class="menu-item"><span class="menu-item-name">Wellness centrum</span></div>
+                    <div class="menu-item"><span class="menu-item-name">Dětské bazénky</span></div>
+                </div>
+                <div class="menu-category fade-in">
+                    <div class="menu-category-icon">⚽</div>
+                    <h3>Aktivity & Sport</h3>
+                    <div class="menu-item"><span class="menu-item-name">Fotbal</span></div>
+                    <div class="menu-item"><span class="menu-item-name">Plavání</span></div>
+                    <div class="menu-item"><span class="menu-item-name">Stolní tenis</span></div>
+                    <div class="menu-item"><span class="menu-item-name">Volejbal</span></div>
+                    <div class="menu-item"><span class="menu-item-name">Dětské hřiště</span></div>
+                    <div class="menu-item"><span class="menu-item-name">Ohniště</span></div>
+                </div>
+                <div class="menu-category fade-in">
+                    <div class="menu-category-icon">🍽️</div>
+                    <h3>Služby</h3>
+                    <div class="menu-item"><span class="menu-item-name">Bufet / Stravování</span></div>
+                    <div class="menu-item"><span class="menu-item-name">Půjčovna sportovního vybavení</span></div>
+                    <div class="menu-item"><span class="menu-item-name">Společenská místnost</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <p class="section-label">Galerie</p>
+                <h2 class="section-title">Nahlédněte k nám</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="gallery-grid fade-in">
+                <div class="gallery-item" data-index="0"><img src="img/photo-1.jpeg" alt="Yacht Centrum — pohled na kemp" loading="lazy"></div>
+                <div class="gallery-item" data-index="1"><img src="img/photo-2.jpeg" alt="Yacht Centrum — areál kempu" loading="lazy"></div>
+                <div class="gallery-item" data-index="2"><img src="img/photo-3.jpeg" alt="Yacht Centrum — okolí Dunaje" loading="lazy"></div>
+                <div class="gallery-item" data-index="3"><img src="img/photo-4.jpeg" alt="Yacht Centrum — vybavení" loading="lazy"></div>
+                <div class="gallery-item" data-index="4"><img src="img/photo-5.jpeg" alt="Yacht Centrum — příroda" loading="lazy"></div>
+                <div class="gallery-item" data-index="5"><img src="img/photo-6.jpeg" alt="Yacht Centrum — zázemí" loading="lazy"></div>
+                <div class="gallery-item" data-index="6"><img src="img/photo-7.jpeg" alt="Yacht Centrum — sport a aktivity" loading="lazy"></div>
+                <div class="gallery-item" data-index="7"><img src="img/photo-8.jpeg" alt="Yacht Centrum — marina" loading="lazy"></div>
+                <div class="gallery-item" data-index="8"><img src="img/photo-9.jpeg" alt="Yacht Centrum — wellness" loading="lazy"></div>
+                <div class="gallery-item" data-index="9"><img src="img/photo-10.jpeg" alt="Yacht Centrum — odpočinek u vody" loading="lazy"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LIGHTBOX -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" id="lightboxClose" aria-label="Zavřít">&#10005;</button>
+        <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Předchozí">&#10094;</button>
+        <img class="lightbox-img" id="lightboxImg" src="" alt="">
+        <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Další">&#10095;</button>
+    </div>
+
+    <!-- REVIEWS -->
+    <section id="reviews">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <p class="section-label">Recenze</p>
+                <h2 class="section-title">Co říkají naši hosté</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="reviews-grid">
+                <!-- Příklady recenzí — nahraďte skutečnými recenzemi -->
+                <div class="review-card fade-in">
+                    <div class="review-header">
+                        <div class="review-avatar">J</div>
+                        <div class="review-author">
+                            <span class="review-name">Jana Procházková</span>
+                            <span class="review-source">Google</span>
+                        </div>
+                    </div>
+                    <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <div class="review-text">„S rodinou jsme tu strávili týden v létě a bylo to fantastické. Děti si užily bazénky a hřiště, my s manželem saunu a vířivku. Krásné místo přímo u Dunaje, klid a čistota. Určitě se vrátíme!"</div>
+                </div>
+                <div class="review-card fade-in">
+                    <div class="review-header">
+                        <div class="review-avatar">T</div>
+                        <div class="review-author">
+                            <span class="review-name">Tomáš Kováč</span>
+                            <span class="review-source">Google</span>
+                        </div>
+                    </div>
+                    <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <div class="review-text">„Výborná marina s kompletním zázemím. Sprchy čisté, personál ochotný. Bufet nabízí dobré jídlo za rozumné ceny. Okolí je ideální na cyklistiku podél Dunaje. Doporučuji."</div>
+                </div>
+                <div class="review-card fade-in">
+                    <div class="review-header">
+                        <div class="review-avatar">P</div>
+                        <div class="review-author">
+                            <span class="review-name">Petra Novotná</span>
+                            <span class="review-source">Google</span>
+                        </div>
+                    </div>
+                    <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+                    <div class="review-text">„Příjemný kemp v krásné přírodě. Wellness centrum je překvapivě dobře vybavené na kemp — sauna i parní lázně. Jediné minus je platba pouze hotově, ale jinak spokojenost."</div>
+                </div>
+            </div>
+            <p class="reviews-note fade-in">* Ukázkové recenze — nahraďte skutečnými hodnoceními od vašich hostů.</p>
+        </div>
+    </section>
+
+    <!-- RULES -->
+    <section id="rules">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <p class="section-label">Důležité informace</p>
+                <h2 class="section-title">Pravidla kempu</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="rules-grid fade-in">
+                <div class="rule-card">
+                    <div class="rule-icon">🔥</div>
+                    <h3>Táboráky povoleny</h3>
+                    <p>Na vyhrazených ohništích</p>
+                </div>
+                <div class="rule-card">
+                    <div class="rule-icon">🚭</div>
+                    <h3>Kouření zakázáno</h3>
+                    <p>V celém areálu kempu</p>
+                </div>
+                <div class="rule-card">
+                    <div class="rule-icon">🎉</div>
+                    <h3>Hlučné akce zakázány</h3>
+                    <p>Respektujte klid ostatních hostů</p>
+                </div>
+                <div class="rule-card">
+                    <div class="rule-icon">🐾</div>
+                    <h3>Zvířata nejsou povolena</h3>
+                    <p>Děkujeme za pochopení</p>
+                </div>
+                <div class="rule-card">
+                    <div class="rule-icon">💵</div>
+                    <h3>Pouze hotovost</h3>
+                    <p>Platba kartou není k dispozici</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOURS -->
+    <section id="hours">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <p class="section-label">Otevírací doba</p>
+                <h2 class="section-title">Kdy nás navštívit</h2>
+                <div class="section-divider"></div>
+            </div>
+            <p class="hours-note fade-in">Otevřeno celoročně (1. ledna – 31. prosince)</p>
+            <div class="hours-wrapper fade-in">
+                <div class="hours-row" data-day="1">
+                    <span class="hours-day">Pondělí</span>
+                    <span class="hours-time">8:00 – 20:00</span>
+                </div>
+                <div class="hours-row" data-day="2">
+                    <span class="hours-day">Úterý</span>
+                    <span class="hours-time">8:00 – 20:00</span>
+                </div>
+                <div class="hours-row" data-day="3">
+                    <span class="hours-day">Středa</span>
+                    <span class="hours-time">8:00 – 20:00</span>
+                </div>
+                <div class="hours-row" data-day="4">
+                    <span class="hours-day">Čtvrtek</span>
+                    <span class="hours-time">8:00 – 20:00</span>
+                </div>
+                <div class="hours-row" data-day="5">
+                    <span class="hours-day">Pátek</span>
+                    <span class="hours-time">8:00 – 20:00</span>
+                </div>
+                <div class="hours-row" data-day="6">
+                    <span class="hours-day">Sobota</span>
+                    <span class="hours-time">8:00 – 20:00</span>
+                </div>
+                <div class="hours-row" data-day="0">
+                    <span class="hours-day">Neděle</span>
+                    <span class="hours-time">8:00 – 20:00</span>
+                </div>
+            </div>
+            <p class="hours-footnote fade-in">* Recepce je k dispozici v uvedených hodinách. Areál kempu je přístupný 24 hodin denně pro ubytované hosty.</p>
+        </div>
+    </section>
+
+    <!-- LOCATION -->
+    <section id="location">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <p class="section-label">Kde nás najdete</p>
+                <h2 class="section-title">Kontakt & Mapa</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="location-grid">
+                <div class="map-container fade-in">
+                    <iframe src="https://maps.google.com/maps?q=48.0203,17.2779&t=&z=15&ie=UTF8&iwloc=&output=embed" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+                <div class="contact-info fade-in">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Adresa</h3>
+                            <p>Polo-ostrov na hrádzi<br>Šamorín, 900 43<br>Slovensko</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Telefon</h3>
+                            <a href="tel:+421910666649">+421 910 666 649</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                        </div>
+                        <div class="contact-details">
+                            <h3>E-mail</h3>
+                            <a href="mailto:matejova.lea@gmail.com">matejova.lea@gmail.com</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                        </div>
+                        <div class="contact-details">
+                            <h3>GPS</h3>
+                            <p>48.0203°N, 17.2779°E</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section id="cta">
+        <div class="section-container">
+            <div class="cta-content fade-in">
+                <p class="section-label">Kontaktujte nás</p>
+                <h2 class="section-title">Rezervujte si pobyt</h2>
+                <div class="section-divider"></div>
+                <p style="margin-top: 2rem;">Máte zájem o ubytování nebo chcete zjistit více? Zavolejte nám nebo napište e-mail. Rádi vám poradíme a pomůžeme s plánováním vašeho pobytu na Dunaji.</p>
+                <div class="cta-buttons">
+                    <a href="tel:+421910666649" class="btn btn-primary">Zavolat +421 910 666 649</a>
+                    <a href="mailto:matejova.lea@gmail.com" class="btn btn-secondary">Napsat e-mail</a>
+                </div>
+                <p class="cta-note">💵 Upozornění: V kempu je možná pouze platba hotově.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        &copy; 2026 Yacht Centrum. Všechna práva vyhrazena.
+    </footer>
+
+    <script>
+        // 1. Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // 2. Hamburger menu
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => navLinks.classList.remove('active'));
+        });
+
+        // 3. Fade-in on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // 4. Highlight today's hours
+        const today = new Date().getDay();
+        const todayRow = document.querySelector(`.hours-row[data-day="${today}"]`);
+        if (todayRow) todayRow.classList.add('today');
+
+        // 5. Hero bubble particles
+        const heroBg = document.getElementById('heroBg');
+        const colors = [
+            'rgba(43,122,120,0.18)',
+            'rgba(58,175,169,0.14)',
+            'rgba(107,143,60,0.12)',
+            'rgba(43,122,120,0.10)'
+        ];
+        for (let i = 0; i < 25; i++) {
+            const particle = document.createElement('div');
+            particle.classList.add('hero-particle');
+            const size = Math.random() * 10 + 6;
+            particle.style.width = size + 'px';
+            particle.style.height = size + 'px';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+            particle.style.animationDuration = (Math.random() * 12 + 14) + 's';
+            particle.style.animationDelay = (Math.random() * 15) + 's';
+            heroBg.appendChild(particle);
+        }
+
+        // 6. Gallery lightbox
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+        let currentIndex = 0;
+
+        galleryItems.forEach(item => {
+            item.addEventListener('click', () => {
+                currentIndex = parseInt(item.dataset.index);
+                lightboxImg.src = item.querySelector('img').src;
+                lightboxImg.alt = item.querySelector('img').alt;
+                lightbox.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeLightbox();
+        });
+
+        document.getElementById('lightboxPrev').addEventListener('click', (e) => {
+            e.stopPropagation();
+            currentIndex = (currentIndex - 1 + galleryItems.length) % galleryItems.length;
+            updateLightbox();
+        });
+
+        document.getElementById('lightboxNext').addEventListener('click', (e) => {
+            e.stopPropagation();
+            currentIndex = (currentIndex + 1) % galleryItems.length;
+            updateLightbox();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (!lightbox.classList.contains('active')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') { currentIndex = (currentIndex - 1 + galleryItems.length) % galleryItems.length; updateLightbox(); }
+            if (e.key === 'ArrowRight') { currentIndex = (currentIndex + 1) % galleryItems.length; updateLightbox(); }
+        });
+
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function updateLightbox() {
+            const img = galleryItems[currentIndex].querySelector('img');
+            lightboxImg.src = img.src;
+            lightboxImg.alt = img.alt;
+        }
+    </script>
+</body>
+</html>
